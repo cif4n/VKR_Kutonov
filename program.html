@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>СГУГиТ — страница программы</title>
+  <meta name="description" content="Динамическая страница направления СГУГиТа, построенная из общего реестра программ.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page-body">
+  <header class="site-header">
+    <div class="shell site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark">SG</span>
+        <span class="brand__text">
+          <strong>СГУГиТ · Страница программы</strong>
+          <span>Динамический шаблон по slug из реестра</span>
+        </span>
+      </a>
+      <nav class="site-nav">
+        <a href="index.html#catalog">Каталог</a>
+        <a href="index.html#consultation">Консультация</a>
+        <a href="index.html#admin">Админпанель</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="program-page-root"></main>
+
+  <script src="assets/js/program-registry.js"></script>
+  <script src="assets/js/registry-runtime.js"></script>
+  <script src="assets/js/program-page.js"></script>
+</body>
+</html>

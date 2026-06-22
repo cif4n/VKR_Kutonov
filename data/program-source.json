@@ -1,0 +1,436 @@
+{
+  "sourceDate": "2026-04-08",
+  "sources": {
+    "bachelor": {
+      "programs": "https://education.sgugit.ru/abiturientam/programmy-obucheniya/bakalavriat-spetsialitet/",
+      "admission": "https://education.sgugit.ru/abiturientam/postuplenie/bakalavriat-spetsialitet/",
+      "budgets": "https://education.sgugit.ru/abiturientam/postuplenie/bakalavriat-spetsialitet/byudzhetnie-i-platnye-mesta/",
+      "tuition": "https://education.sgugit.ru/abiturientam/postuplenie/bakalavriat-spetsialitet/stoimost-obucheniya/",
+      "tests": "https://education.sgugit.ru/abiturientam/postuplenie/bakalavriat-spetsialitet/vstupitelnye-ispytaniya/"
+    },
+    "specialist": {
+      "programs": "https://education.sgugit.ru/abiturientam/programmy-obucheniya/bakalavriat-spetsialitet/",
+      "admission": "https://education.sgugit.ru/abiturientam/postuplenie/bakalavriat-spetsialitet/",
+      "budgets": "https://education.sgugit.ru/abiturientam/postuplenie/bakalavriat-spetsialitet/byudzhetnie-i-platnye-mesta/",
+      "tuition": "https://education.sgugit.ru/abiturientam/postuplenie/bakalavriat-spetsialitet/stoimost-obucheniya/",
+      "tests": "https://education.sgugit.ru/abiturientam/postuplenie/bakalavriat-spetsialitet/vstupitelnye-ispytaniya/"
+    },
+    "master": {
+      "programs": "https://education.sgugit.ru/abiturientam/programmy-obucheniya/magistratura/",
+      "admission": "https://education.sgugit.ru/abiturientam/postuplenie/magistratura/",
+      "budgets": "https://education.sgugit.ru/abiturientam/postuplenie/magistratura/byudzhetnye-i-platnye-mesta/",
+      "tuition": "https://education.sgugit.ru/abiturientam/postuplenie/magistratura/stoimost-obucheniya/",
+      "tests": "https://education.sgugit.ru/abiturientam/postuplenie/magistratura/vstupitelnye-ispytaniya/"
+    },
+    "postgraduate": {
+      "programs": "https://education.sgugit.ru/abiturientam/programmy-obucheniya/aspirantura/",
+      "admission": "https://education.sgugit.ru/abiturientam/postuplenie/aspirantura/",
+      "budgets": "https://education.sgugit.ru/abiturientam/postuplenie/aspirantura/byudzhetnye-i-platnye-mesta/",
+      "tuition": "https://education.sgugit.ru/abiturientam/postuplenie/aspirantura/stoimost-obucheniya/",
+      "tests": "https://education.sgugit.ru/abiturientam/postuplenie/aspirantura/vstupitelnye-ispytaniya/"
+    }
+  },
+  "programs": [
+    {
+      "category": "bachelor",
+      "code": "05.03.03",
+      "title": "Картография и геоинформатика",
+      "profile": "Картография и геоинформатика",
+      "forms": [
+        { "mode": "Очная", "budget": 40, "tuition": 179844 },
+        { "mode": "Заочная", "budget": 0, "tuition": 68460 }
+      ]
+    },
+    {
+      "category": "bachelor",
+      "code": "05.03.06",
+      "title": "Экология и природопользование",
+      "profile": "Природопользование",
+      "forms": [
+        { "mode": "Очная", "budget": 40, "tuition": 179844 },
+        { "mode": "Заочная", "budget": 0, "tuition": 68460 }
+      ]
+    },
+    {
+      "category": "bachelor",
+      "code": "09.03.02",
+      "title": "Информационные системы и технологии",
+      "profile": "Информационные системы и технологии",
+      "forms": [
+        { "mode": "Очная", "budget": 80, "tuition": 179844 },
+        { "mode": "Заочная", "budget": 30, "tuition": 68460 }
+      ]
+    },
+    {
+      "category": "bachelor",
+      "code": "10.03.01",
+      "title": "Информационная безопасность",
+      "profile": "Организация и технологии защиты информации (по отрасли или в сфере профессиональной деятельности)",
+      "forms": [
+        { "mode": "Очная", "budget": 50, "tuition": 179844 },
+        { "mode": "Очно-заочная", "budget": 30, "tuition": 68460 }
+      ]
+    },
+    {
+      "category": "bachelor",
+      "code": "12.03.01",
+      "title": "Приборостроение",
+      "profile": "Технология приборостроения",
+      "forms": [
+        { "mode": "Очная", "budget": 22, "tuition": 179844 },
+        { "mode": "Очно-заочная", "budget": 0, "tuition": 68460 },
+        { "mode": "Заочная", "budget": 0, "tuition": 68460 }
+      ]
+    },
+    {
+      "category": "bachelor",
+      "code": "12.03.02",
+      "title": "Оптотехника",
+      "profile": "Проектирование и технология производства оптико-электронных приборов и систем",
+      "forms": [
+        { "mode": "Очная", "budget": 22, "tuition": 179844 },
+        { "mode": "Очно-заочная", "budget": 0, "tuition": 68460 },
+        { "mode": "Заочная", "budget": 0, "tuition": 68460 }
+      ]
+    },
+    {
+      "category": "bachelor",
+      "code": "12.03.03",
+      "title": "Фотоника и оптоинформатика",
+      "profile": "Приборы квантовой электроники",
+      "forms": [
+        { "mode": "Очная", "budget": 0, "tuition": 179844 },
+        { "mode": "Очно-заочная", "budget": 0, "tuition": 68460 },
+        { "mode": "Заочная", "budget": 0, "tuition": 68460 }
+      ]
+    },
+    {
+      "category": "bachelor",
+      "code": "20.03.01",
+      "title": "Техносферная безопасность",
+      "profile": "Безопасность жизнедеятельности в техносфере",
+      "forms": [
+        { "mode": "Очная", "budget": 20, "tuition": 179844 },
+        { "mode": "Заочная", "budget": 0, "tuition": 68460 }
+      ]
+    },
+    {
+      "category": "bachelor",
+      "code": "21.03.02",
+      "title": "Землеустройство и кадастры",
+      "profile": "Кадастр недвижимости",
+      "forms": [
+        { "mode": "Очная", "budget": 90, "tuition": 213288 },
+        { "mode": "Заочная", "budget": 60, "tuition": 68460 }
+      ]
+    },
+    {
+      "category": "bachelor",
+      "code": "21.03.03",
+      "title": "Геодезия и дистанционное зондирование",
+      "profile": "Геодезия",
+      "forms": [
+        { "mode": "Очная", "budget": 35, "tuition": 213288 },
+        { "mode": "Заочная", "budget": 45, "tuition": 68460 }
+      ]
+    },
+    {
+      "category": "bachelor",
+      "code": "21.03.03",
+      "title": "Геодезия и дистанционное зондирование",
+      "profile": "Дистанционное зондирование природных ресурсов",
+      "forms": [
+        { "mode": "Очная", "budget": 35, "tuition": 213288 }
+      ]
+    },
+    {
+      "category": "bachelor",
+      "code": "27.03.01",
+      "title": "Стандартизация и метрология",
+      "profile": "Метрологическое обеспечение производства наукоемкой продукции",
+      "forms": [
+        { "mode": "Очная", "budget": 20, "tuition": 179844 },
+        { "mode": "Очно-заочная", "budget": 0, "tuition": 68460 },
+        { "mode": "Заочная", "budget": 0, "tuition": 68460 }
+      ]
+    },
+    {
+      "category": "bachelor",
+      "code": "27.03.05",
+      "title": "Инноватика",
+      "profile": "Управление инновациями",
+      "forms": [
+        { "mode": "Очная", "budget": 20, "tuition": 179844 },
+        { "mode": "Заочная", "budget": 20, "tuition": 68460 }
+      ]
+    },
+    {
+      "category": "bachelor",
+      "code": "38.03.01",
+      "title": "Экономика",
+      "profile": "Экономика предприятий и организаций – в операциях с недвижимым имуществом",
+      "forms": [
+        { "mode": "Очная", "budget": 0, "tuition": 159240 },
+        { "mode": "Очно-заочная", "budget": 0, "tuition": 68460 },
+        { "mode": "Заочная", "budget": 0, "tuition": 68460 }
+      ]
+    },
+    {
+      "category": "bachelor",
+      "code": "38.03.02",
+      "title": "Менеджмент",
+      "profile": "Менеджмент организации",
+      "forms": [
+        { "mode": "Очная", "budget": 0, "tuition": 159240 },
+        { "mode": "Очно-заочная", "budget": 0, "tuition": 68460 },
+        { "mode": "Заочная", "budget": 0, "tuition": 68460 }
+      ]
+    },
+    {
+      "category": "bachelor",
+      "code": "40.03.01",
+      "title": "Юриспруденция",
+      "profile": "Земельно-имущественные отношения",
+      "forms": [
+        { "mode": "Очная", "budget": 0, "tuition": 159240 },
+        { "mode": "Очно-заочная", "budget": 0, "tuition": 68460 },
+        { "mode": "Заочная", "budget": 0, "tuition": 68460 }
+      ]
+    },
+    {
+      "category": "specialist",
+      "code": "17.05.01",
+      "title": "Боеприпасы и взрыватели",
+      "profile": "Взрыватели",
+      "forms": [
+        { "mode": "Очная", "budget": 20, "tuition": 213288 }
+      ]
+    },
+    {
+      "category": "specialist",
+      "code": "21.05.01",
+      "title": "Прикладная геодезия",
+      "profile": "Инженерная геодезия",
+      "forms": [
+        { "mode": "Очная", "budget": 54, "tuition": 213288 },
+        { "mode": "Заочная", "budget": 29, "tuition": 68460 }
+      ]
+    },
+    {
+      "category": "specialist",
+      "code": "21.05.04",
+      "title": "Горное дело",
+      "profile": "Маркшейдерское дело",
+      "forms": [
+        { "mode": "Очная", "budget": 45, "tuition": 213288 },
+        { "mode": "Заочная", "budget": 28, "tuition": 68460 }
+      ]
+    },
+    {
+      "category": "specialist",
+      "code": "21.05.04",
+      "title": "Горное дело",
+      "profile": "Открытые горные работы",
+      "forms": [
+        { "mode": "Заочная", "budget": 0, "tuition": 68460 }
+      ]
+    },
+    {
+      "category": "master",
+      "code": "05.04.03",
+      "title": "Картография и геоинформатика",
+      "profile": "Геоинформационное картографирование и пространственное моделирование природных и техногенных геосистем",
+      "forms": [
+        { "mode": "Очная", "budget": 7, "tuition": 192888 },
+        { "mode": "Заочная", "budget": 0, "tuition": 74700 }
+      ]
+    },
+    {
+      "category": "master",
+      "code": "05.04.06",
+      "title": "Экология и природопользование",
+      "profile": "Урбоэкология",
+      "forms": [
+        { "mode": "Очная", "budget": 8, "tuition": 192888 },
+        { "mode": "Заочная", "budget": 0, "tuition": 74700 }
+      ]
+    },
+    {
+      "category": "master",
+      "code": "09.04.02",
+      "title": "Информационные системы и технологии",
+      "profile": "Мультиагентные системы и технологии",
+      "forms": [
+        { "mode": "Очная", "budget": 15, "tuition": 192888 },
+        { "mode": "Заочная", "budget": 0, "tuition": 74700 }
+      ]
+    },
+    {
+      "category": "master",
+      "code": "10.04.01",
+      "title": "Информационная безопасность",
+      "profile": "Организация и управление информационной безопасностью",
+      "forms": [
+        { "mode": "Очная", "budget": 0, "tuition": 192888 },
+        { "mode": "Очно-заочная", "budget": 0, "tuition": 74700 }
+      ]
+    },
+    {
+      "category": "master",
+      "code": "12.04.02",
+      "title": "Оптотехника",
+      "profile": "Технологии получения, хранения, обработки и защиты информации с использованием оптических и оптико-электронных приборов и систем",
+      "forms": [
+        { "mode": "Очная", "budget": 15, "tuition": 192888 }
+      ]
+    },
+    {
+      "category": "master",
+      "code": "20.04.01",
+      "title": "Техносферная безопасность",
+      "profile": "Управление технологическими процессами в сфере обращения с отходами на объекте экономики",
+      "forms": [
+        { "mode": "Очная", "budget": 9, "tuition": 192888 },
+        { "mode": "Заочная", "budget": 0, "tuition": 74700 }
+      ]
+    },
+    {
+      "category": "master",
+      "code": "21.04.02",
+      "title": "Землеустройство и кадастры",
+      "profile": "Кадастровый учет и регистрация прав на недвижимое имущество",
+      "forms": [
+        { "mode": "Очная", "budget": 17, "tuition": 226176 },
+        { "mode": "Заочная", "budget": 10, "tuition": 74700 }
+      ]
+    },
+    {
+      "category": "master",
+      "code": "21.04.02",
+      "title": "Землеустройство и кадастры",
+      "profile": "Оценка стоимости имущественного комплекса предприятия (бизнеса)",
+      "forms": [
+        { "mode": "Очная", "budget": 12, "tuition": 226176 }
+      ]
+    },
+    {
+      "category": "master",
+      "code": "21.04.02",
+      "title": "Землеустройство и кадастры",
+      "profile": "Урбанистика и стратегическое управление земельными ресурсами города",
+      "forms": [
+        { "mode": "Очная", "budget": 12, "tuition": 226176 }
+      ]
+    },
+    {
+      "category": "master",
+      "code": "21.04.03",
+      "title": "Геодезия и дистанционное зондирование",
+      "profile": "Геопространственные платформы и технологии для цифровой экономики",
+      "forms": [
+        { "mode": "Очная", "budget": 12, "tuition": 226176 }
+      ]
+    },
+    {
+      "category": "master",
+      "code": "21.04.03",
+      "title": "Геодезия и дистанционное зондирование",
+      "profile": "Геодезическое обеспечение устойчивого развития территорий",
+      "forms": [
+        { "mode": "Очная", "budget": 12, "tuition": 226176 },
+        { "mode": "Заочная", "budget": 7, "tuition": 74700 }
+      ]
+    },
+    {
+      "category": "master",
+      "code": "27.04.06",
+      "title": "Организация и управление наукоемкими производствами",
+      "profile": "Организация и управление наукоемкими производствами",
+      "forms": [
+        { "mode": "Очная", "budget": 12, "tuition": 192888 }
+      ]
+    },
+    {
+      "category": "master",
+      "code": "38.04.02",
+      "title": "Менеджмент",
+      "profile": "Управление развитием территорий в цифровой экономике",
+      "forms": [
+        { "mode": "Очная", "budget": 0, "tuition": 172188 },
+        { "mode": "Заочная", "budget": 0, "tuition": 74700 }
+      ]
+    },
+    {
+      "category": "postgraduate",
+      "code": "1.6.15",
+      "title": "Землеустройство, кадастр и мониторинг земель",
+      "profile": "Землеустройство, кадастр и мониторинг земель",
+      "forms": [
+        { "mode": "Очная", "budget": 8, "tuition": 213096 }
+      ]
+    },
+    {
+      "category": "postgraduate",
+      "code": "1.6.19",
+      "title": "Аэрокосмические исследования Земли, фотограмметрия",
+      "profile": "Аэрокосмические исследования Земли, фотограмметрия",
+      "forms": [
+        { "mode": "Очная", "budget": 2, "tuition": 213096 }
+      ]
+    },
+    {
+      "category": "postgraduate",
+      "code": "1.6.20",
+      "title": "Геоинформатика, картография",
+      "profile": "Геоинформатика, картография",
+      "forms": [
+        { "mode": "Очная", "budget": 2, "tuition": 213096 }
+      ]
+    },
+    {
+      "category": "postgraduate",
+      "code": "1.6.22",
+      "title": "Геодезия",
+      "profile": "Геодезия",
+      "forms": [
+        { "mode": "Очная", "budget": 5, "tuition": 232788 }
+      ]
+    },
+    {
+      "category": "postgraduate",
+      "code": "2.2.10",
+      "title": "Метрология и метрологическое обеспечение",
+      "profile": "Метрология и метрологическое обеспечение",
+      "forms": [
+        { "mode": "Очная", "budget": 1, "tuition": 213096 }
+      ]
+    },
+    {
+      "category": "postgraduate",
+      "code": "2.2.6",
+      "title": "Оптические и оптико-электронные приборы и комплексы",
+      "profile": "Оптические и оптико-электронные приборы и комплексы",
+      "forms": [
+        { "mode": "Очная", "budget": 0, "tuition": 213096 }
+      ]
+    },
+    {
+      "category": "postgraduate",
+      "code": "2.5.22",
+      "title": "Управление качеством продукции. Стандартизация. Организация производства",
+      "profile": "Управление качеством продукции. Стандартизация. Организация производства",
+      "forms": [
+        { "mode": "Очная", "budget": 1, "tuition": 213096 }
+      ]
+    },
+    {
+      "category": "postgraduate",
+      "code": "5.2.3",
+      "title": "Региональная и отраслевая экономика",
+      "profile": "Региональная и отраслевая экономика",
+      "forms": [
+        { "mode": "Очная", "budget": 0, "tuition": 207336 }
+      ]
+    }
+  ]
+}

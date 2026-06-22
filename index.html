@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>СГУГиТ — каталог направлений, консультация и админпанель</title>
+  <meta name="description" content="Каталог направлений СГУГиТа с отдельными страницами, локальной админпанелью для редактирования реестра и консультационным ИИ-помощником по поступлению.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell site-header__inner">
+      <a class="brand" href="index.html">
+        <span class="brand__mark">SG</span>
+        <span class="brand__text">
+          <strong>СГУГиТ · Каталог программ</strong>
+          <span>Реестр направлений, консультация и локальная админпанель</span>
+        </span>
+      </a>
+      <nav class="site-nav">
+        <a href="#catalog">Каталог</a>
+        <a href="#consultation">Консультация</a>
+        <a href="#admin">Админпанель</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="shell hero__grid">
+        <div class="hero__copy">
+          <div class="eyebrow" id="hero-date">Обновлено</div>
+          <h1>Каталог направлений СГУГиТа с управлением и консультацией</h1>
+          <p class="hero__lead">Витрина теперь работает как единый интерфейс: направления рендерятся из реестра, админка позволяет редактировать и добавлять программы, а консультационный помощник оценивает шансы на поступление по баллам, достижениям, олимпиадам и ГТО.</p>
+          <div class="hero__chips" id="hero-chips"></div>
+        </div>
+        <aside class="hero-panel">
+          <div class="hero-panel__accent">Что нового</div>
+          <ul class="source-list">
+            <li>Каталог рендерится из общего реестра, а не из вручную собранных карточек.</li>
+            <li>Админка сохраняет локальные изменения в браузере и позволяет выгрузить обновлённый JSON.</li>
+            <li>ИИ-консультант использует официальные минимальные баллы 2026 года и проходные баллы 2025 года, где они опубликованы.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="catalog">
+      <div class="shell">
+        <div class="section-heading">
+          <span class="section-heading__eyebrow">Каталог</span>
+          <h2>Поиск по направлениям и отдельным страницам</h2>
+          <p>Карточки и таблица строятся из реестра автоматически. Для локально добавленных направлений также создаётся динамическая страница по `slug` через общий шаблон.</p>
+        </div>
+        <div class="toolbar">
+          <label class="search-field">
+            <span>Поиск по коду, названию, профилю или slug</span>
+            <input id="search-input" type="search" placeholder="Например: 09.03.02, геодезия, информационная безопасность">
+          </label>
+          <div class="filters" role="group" aria-label="Фильтр по уровню">
+            <button class="filter-chip is-active" type="button" data-filter="all">Все</button>
+            <button class="filter-chip" type="button" data-filter="bachelor">Бакалавриат</button>
+            <button class="filter-chip" type="button" data-filter="specialist">Специалитет</button>
+            <button class="filter-chip" type="button" data-filter="master">Магистратура</button>
+            <button class="filter-chip" type="button" data-filter="postgraduate">Аспирантура</button>
+          </div>
+          <p class="toolbar__count">Показано <span id="results-count">0</span> из <span id="total-count">0</span></p>
+        </div>
+        <div class="catalog-grid" id="catalog-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section--muted" id="registry">
+      <div class="shell">
+        <div class="section-heading">
+          <span class="section-heading__eyebrow">Реестр</span>
+          <h2>Коды, профили, slug-и и быстрые переходы</h2>
+          <p>Таблица служит и справочником, и точкой входа для админки. Любые локальные правки сразу отражаются здесь.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Уровень</th>
+                <th>Код</th>
+                <th>Название</th>
+                <th>Профиль</th>
+                <th>Slug</th>
+                <th>Страница</th>
+              </tr>
+            </thead>
+            <tbody id="registry-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="consultation">
+      <div class="shell">
+        <div class="section-heading">
+          <span class="section-heading__eyebrow">Консультация</span>
+          <h2>ИИ-помощник по поступлению</h2>
+          <p id="consultation-note">Помощник оценивает шансы ориентировочно и не заменяет правила приёма. Он учитывает баллы ЕГЭ, индивидуальные достижения, ГТО, олимпиадные права и опубликованные проходные баллы прошлой приёмной кампании.</p>
+        </div>
+        <div class="consultation-layout">
+          <div class="consult-chat">
+            <div class="consult-chat__log" id="consult-chat-log"></div>
+            <div class="consult-chat__quick">
+              <button class="filter-chip" type="button" data-consult-prompt="Какие бонусы дает ГТО?">Что дает ГТО</button>
+              <button class="filter-chip" type="button" data-consult-prompt="Как учитываются олимпиады?">Олимпиады</button>
+              <button class="filter-chip" type="button" data-consult-prompt="Подскажи направления по моим баллам">Подобрать направления</button>
+            </div>
+            <form class="inline-form consult-chat__composer" id="consult-text-form">
+              <label class="search-field">
+                <span>Вопрос консультанту</span>
+                <input id="consult-text-input" type="text" placeholder="Например: куда я прохожу с 198 баллами и ГТО?">
+              </label>
+              <button class="button" type="submit">Отправить</button>
+            </form>
+          </div>
+          <aside class="consult-panel">
+            <form id="consultation-form" class="admin-card admin-form">
+              <div class="section-heading section-heading--tight">
+                <span class="section-heading__eyebrow">Ввод данных</span>
+                <h3>Баллы и достижения</h3>
+              </div>
+              <label class="field">
+                <span>Уровень</span>
+                <select id="consult-level">
+                  <option value="all">Все программы</option>
+                  <option value="bachelor" selected>Бакалавриат</option>
+                  <option value="specialist">Специалитет</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Целевое направление</span>
+                <select id="consult-program"></select>
+              </label>
+              <div class="subject-grid">
+                <label class="field"><span>Русский язык</span><input type="number" min="0" max="100" id="score-russian" placeholder="0-100"></label>
+                <label class="field"><span>Математика</span><input type="number" min="0" max="100" id="score-math" placeholder="0-100"></label>
+                <label class="field"><span>Информатика</span><input type="number" min="0" max="100" id="score-informatics" placeholder="0-100"></label>
+                <label class="field"><span>Физика</span><input type="number" min="0" max="100" id="score-physics" placeholder="0-100"></label>
+                <label class="field"><span>Обществознание</span><input type="number" min="0" max="100" id="score-social" placeholder="0-100"></label>
+                <label class="field"><span>История</span><input type="number" min="0" max="100" id="score-history" placeholder="0-100"></label>
+                <label class="field"><span>География</span><input type="number" min="0" max="100" id="score-geography" placeholder="0-100"></label>
+                <label class="field"><span>Химия</span><input type="number" min="0" max="100" id="score-chemistry" placeholder="0-100"></label>
+              </div>
+              <div class="field-group">
+                <span class="field-group__label">Индивидуальные достижения</span>
+                <div class="check-grid" id="achievement-list"></div>
+              </div>
+              <label class="field">
+                <span>Олимпиадное право</span>
+                <select id="special-right">
+                  <option value="none">Нет</option>
+                  <option value="hundred">Право на 100 баллов</option>
+                  <option value="bvi">Право БВИ</option>
+                </select>
+              </label>
+              <label class="field" id="special-right-subject-field">
+                <span>Предмет для права 100 баллов</span>
+                <select id="special-right-subject">
+                  <option value="Информатика">Информатика</option>
+                  <option value="Физика">Физика</option>
+                  <option value="Математика">Математика</option>
+                  <option value="Русский язык">Русский язык</option>
+                  <option value="Обществознание">Обществознание</option>
+                  <option value="История">История</option>
+                  <option value="География">География</option>
+                  <option value="Химия">Химия</option>
+                </select>
+              </label>
+              <label class="field field--checkbox">
+                <input type="checkbox" id="consult-budget-only" checked>
+                <span>Показывать в рекомендациях только программы с бюджетом</span>
+              </label>
+              <div class="actions-row">
+                <button class="button" type="submit">Оценить шансы</button>
+                <button class="button button--ghost" type="button" id="recommend-programs">Подобрать направления</button>
+              </div>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--muted" id="admin">
+      <div class="shell">
+        <div class="section-heading">
+          <span class="section-heading__eyebrow">Админпанель</span>
+          <h2>Редактирование и добавление направлений</h2>
+          <p>Изменения сохраняются локально в браузере и сразу попадают в каталог, реестр и динамические страницы `program.html?slug=...`. Для публикации в репозиторий выгрузи обновлённый JSON и перенеси его в исходный реестр.</p>
+        </div>
+        <div class="admin-layout">
+          <div class="admin-card">
+            <div class="section-heading section-heading--tight">
+              <span class="section-heading__eyebrow">Состояние</span>
+              <h3>Локальные изменения</h3>
+            </div>
+            <div class="hero__chips admin-status" id="admin-status"></div>
+            <div class="actions-row">
+              <button class="button" type="button" id="export-registry">Выгрузить JSON</button>
+              <button class="button button--ghost" type="button" id="reset-registry">Сбросить локальные правки</button>
+            </div>
+            <div class="table-wrap admin-list-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Код</th>
+                    <th>Название</th>
+                    <th>Профиль</th>
+                    <th>Действия</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-program-body"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="admin-card">
+            <form id="admin-form" class="admin-form">
+              <input type="hidden" id="admin-edit-slug">
+              <div class="section-heading section-heading--tight">
+                <span class="section-heading__eyebrow">Редактор записи</span>
+                <h3 id="admin-form-title">Добавить направление</h3>
+              </div>
+              <div class="two-col">
+                <label class="field">
+                  <span>Уровень</span>
+                  <select id="admin-category" required>
+                    <option value="bachelor">Бакалавриат</option>
+                    <option value="specialist">Специалитет</option>
+                    <option value="master">Магистратура</option>
+                    <option value="postgraduate">Аспирантура</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Код</span>
+                  <input id="admin-code" type="text" placeholder="09.03.02" required>
+                </label>
+              </div>
+              <label class="field">
+                <span>Название</span>
+                <input id="admin-title" type="text" placeholder="Информационные системы и технологии" required>
+              </label>
+              <label class="field">
+                <span>Профиль / специализация</span>
+                <input id="admin-profile" type="text" placeholder="Информационные системы и технологии" required>
+              </label>
+              <div class="three-col">
+                <label class="field">
+                  <span>Экзамен 1</span>
+                  <input id="admin-exam-1" type="text" placeholder="Информатика / Физика">
+                </label>
+                <label class="field">
+                  <span>Экзамен 2</span>
+                  <input id="admin-exam-2" type="text" placeholder="Математика">
+                </label>
+                <label class="field">
+                  <span>Экзамен 3</span>
+                  <input id="admin-exam-3" type="text" placeholder="Русский язык">
+                </label>
+              </div>
+              <div class="two-col">
+                <label class="field">
+                  <span>Проходной балл 2025</span>
+                  <input id="admin-passing-score" type="number" min="0" placeholder="188">
+                </label>
+                <label class="field">
+                  <span>Slug</span>
+                  <input id="admin-slug-preview" type="text" readonly>
+                </label>
+              </div>
+              <div class="field-group">
+                <div class="field-group__header">
+                  <span class="field-group__label">Формы обучения</span>
+                  <button class="button button--ghost button--tiny" type="button" id="add-form-row">Добавить форму</button>
+                </div>
+                <div id="admin-forms-list" class="form-rows"></div>
+              </div>
+              <div class="actions-row">
+                <button class="button" type="submit">Сохранить</button>
+                <button class="button button--ghost" type="button" id="cancel-edit">Очистить форму</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <template id="form-row-template">
+    <div class="form-row">
+      <label class="field">
+        <span>Форма</span>
+        <select data-form-field="mode">
+          <option value="Очная">Очная</option>
+          <option value="Очно-заочная">Очно-заочная</option>
+          <option value="Заочная">Заочная</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Бюджет</span>
+        <input data-form-field="budget" type="number" min="0" placeholder="0">
+      </label>
+      <label class="field">
+        <span>Стоимость</span>
+        <input data-form-field="tuition" type="number" min="0" placeholder="68460">
+      </label>
+      <button class="button button--ghost button--tiny" type="button" data-remove-form-row>Удалить</button>
+    </div>
+  </template>
+
+  <script src="assets/js/program-registry.js"></script>
+  <script src="assets/js/registry-runtime.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
